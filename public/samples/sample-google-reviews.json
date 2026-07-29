@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "content": "Delivery was late and tracking info never updated, had no idea where my parcel was.",
+      "rating": 2,
+      "reviewer_name": "Priya S.",
+      "publishedAt": "2024-02-11"
+    },
+    {
+      "content": "Shipping was late once again, this store really needs to sort out its couriers.",
+      "rating": 1,
+      "reviewer_name": "Marcus B.",
+      "publishedAt": "2024-02-19"
+    },
+    {
+      "content": "Great range of products and the app made it really easy to compare prices before buying.",
+      "rating": 5,
+      "reviewer_name": "Wei L.",
+      "publishedAt": "2024-02-22"
+    },
+    {
+      "content": "Staff on the live chat were rude and unhelpful when I asked for an exchange.",
+      "rating": 2,
+      "reviewer_name": "Fatima R.",
+      "publishedAt": "2024-03-01"
+    },
+    {
+      "content": "Customer service was rude and dismissive when I complained about a faulty item.",
+      "rating": 1,
+      "reviewer_name": "Owen T.",
+      "publishedAt": "2024-03-05"
+    },
+    {
+      "content": "Item was faulty out of the box, wouldn't turn on at all. Very disappointed.",
+      "rating": 1,
+      "reviewer_name": "Ingrid H.",
+      "publishedAt": "2024-03-09"
+    },
+    {
+      "content": "The build quality is excellent and it was simple to assemble. Very happy with this purchase.",
+      "rating": 5,
+      "reviewer_name": "Diego M.",
+      "publishedAt": "2024-03-12"
+    },
+    {
+      "content": "Checkout was quick and easy, no issues with payment at all.",
+      "rating": 4,
+      "reviewer_name": "Aiko N.",
+      "publishedAt": "2024-03-15"
+    },
+    {
+      "content": "Arrived quickly and well packaged, exactly as described on the website.",
+      "rating": 5,
+      "reviewer_name": "Liam O.",
+      "publishedAt": "2024-03-18"
+    },
+    {
+      "content": "Card was charged before the order even shipped, and support couldn't explain why.",
+      "rating": 2,
+      "reviewer_name": "Chidi E.",
+      "publishedAt": "2024-03-21"
+    }
+  ]
+}

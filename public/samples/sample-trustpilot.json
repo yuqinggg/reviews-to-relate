@@ -1,0 +1,86 @@
+[
+  {
+    "review_text": "Ordered a sofa and the delivery was late by over a week with no updates from the courier.",
+    "review_rating": 1,
+    "review_date": "2024-03-02",
+    "author_name": "J. Whitfield"
+  },
+  {
+    "review_text": "Delivery was late again, this is the third time this has happened with this company.",
+    "review_rating": 2,
+    "review_date": "2024-03-14",
+    "author_name": "M. Osei"
+  },
+  {
+    "review_text": "The courier was late and the parcel arrived damaged, box was crushed on one side.",
+    "review_rating": 1,
+    "review_date": "2024-04-01",
+    "author_name": "S. Patel"
+  },
+  {
+    "review_text": "Great experience overall, found what I needed quickly on the website and checkout was smooth.",
+    "review_rating": 5,
+    "review_date": "2024-04-05",
+    "author_name": "R. Nguyen"
+  },
+  {
+    "review_text": "Customer service was rude when I called about my refund, waited on hold for 40 minutes.",
+    "review_rating": 1,
+    "review_date": "2024-04-10",
+    "author_name": "T. Adebayo"
+  },
+  {
+    "review_text": "Asked for a refund and customer service kept transferring me around, very rude staff.",
+    "review_rating": 2,
+    "review_date": "2024-04-12",
+    "author_name": "L. Fernandez"
+  },
+  {
+    "review_text": "The product arrived broken, plastic casing was cracked right out of the box.",
+    "review_rating": 1,
+    "review_date": "2024-04-18",
+    "author_name": "H. Kowalski"
+  },
+  {
+    "review_text": "Item was faulty and stopped working after two days, quality is not what I expected.",
+    "review_rating": 2,
+    "review_date": "2024-04-20",
+    "author_name": "A. Murphy"
+  },
+  {
+    "review_text": "Really happy with the quality, sturdy build and easy assembly instructions.",
+    "review_rating": 5,
+    "review_date": "2024-04-22",
+    "author_name": "C. Ibrahim"
+  },
+  {
+    "review_text": "Fast delivery, arrived a day early and in perfect condition. Would recommend.",
+    "review_rating": 5,
+    "review_date": "2024-04-25",
+    "author_name": "D. Costa"
+  },
+  {
+    "review_text": "I was charged twice at checkout for a single order and it took ages to sort out with payment support.",
+    "review_rating": 2,
+    "review_date": "2024-04-28",
+    "author_name": "N. Larsen"
+  },
+  {
+    "review_text": "Voucher code didn't apply at checkout, had to contact support to get the discount honoured.",
+    "review_rating": 3,
+    "review_date": "2024-05-01",
+    "author_name": "F. Okonkwo"
+  },
+  {
+    "review_text": "Website was easy to browse and the product photos matched what arrived. Very pleased.",
+    "review_rating": 4,
+    "review_date": "2024-05-03",
+    "author_name": "E. Sundberg"
+  },
+  {
+    "review_text": "Click and collect order wasn't ready on time despite the confirmation email saying it was.",
+    "review_rating": 2,
+    "review_date": "2024-05-06",
+    "author_name": "G. Novak"
+  }
+]
