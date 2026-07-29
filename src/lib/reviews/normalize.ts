@@ -13,6 +13,8 @@ const TEXT_KEYS = [
   "review_body",
   "description",
   "message",
+  // Fallback: some Bright Data Trustpilot exports only have a title and no body text.
+  "review_title",
 ];
 
 const RATING_KEYS = [
@@ -31,6 +33,7 @@ const DATE_KEYS = [
   "review_date",
   "date_of_experience",
   "review_date_of_experience",
+  "experience_date",
   "created_at",
   "createdAt",
   "timestamp",
@@ -76,10 +79,36 @@ function firstRawRating(record: Record<string, unknown>, keys: string[]): number
   return null;
 }
 
+// Matches Trustpilot/Bright Data-style relative timestamps: "An hour ago", "3 days ago",
+// "Updated a day ago". These show up instead of an absolute date for recent reviews.
+const RELATIVE_DATE_PATTERN =
+  /^(?:updated\s+)?(a|an|\d+)\s+(minute|hour|day|week|month|year)s?\s+ago$/i;
+
+const RELATIVE_UNIT_MS: Record<string, number> = {
+  minute: 60_000,
+  hour: 3_600_000,
+  day: 86_400_000,
+  week: 7 * 86_400_000,
+  month: 30 * 86_400_000,
+  year: 365 * 86_400_000,
+};
+
+function parseRelativeDate(value: string): Date | null {
+  const match = value.trim().match(RELATIVE_DATE_PATTERN);
+  if (!match) return null;
+  const amount = /^an?$/i.test(match[1]) ? 1 : Number.parseInt(match[1], 10);
+  const unitMs = RELATIVE_UNIT_MS[match[2].toLowerCase()];
+  return new Date(Date.now() - amount * unitMs);
+}
+
 function parseDate(record: Record<string, unknown>, keys: string[]): string | null {
   for (const key of keys) {
     const value = record[key];
     if (typeof value !== "string" && typeof value !== "number") continue;
+    if (typeof value === "string") {
+      const relative = parseRelativeDate(value);
+      if (relative) return relative.toISOString();
+    }
     const parsed = new Date(value);
     if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
   }
@@ -88,7 +117,25 @@ function parseDate(record: Record<string, unknown>, keys: string[]): string | nu
 
 function extractRecords(input: unknown): Record<string, unknown>[] | null {
   if (Array.isArray(input)) {
-    return input.filter(isRecord);
+    const records = input.filter(isRecord);
+    if (records.length === 0) return null;
+
+    // Bright Data-style paginated exports: an array of per-page scrape results, each
+    // wrapping its own reviews array (and sometimes an `error`/`error_code` for a page
+    // that failed to scrape and has no reviews at all).
+    const wrapperKey = WRAPPER_KEYS.find((key) =>
+      records.some((record) => Array.isArray(record[key])),
+    );
+    if (wrapperKey) {
+      const nested: Record<string, unknown>[] = [];
+      for (const record of records) {
+        const inner = record[wrapperKey];
+        if (Array.isArray(inner)) nested.push(...inner.filter(isRecord));
+      }
+      return nested;
+    }
+
+    return records;
   }
   if (isRecord(input)) {
     for (const key of WRAPPER_KEYS) {

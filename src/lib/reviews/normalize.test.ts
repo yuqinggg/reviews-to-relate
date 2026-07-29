@@ -72,4 +72,41 @@ describe("normalizeReviews", () => {
     expect(result.reviews).toHaveLength(1);
     expect(result.warnings[0]).toMatch(/1 record\(s\) were skipped/);
   });
+
+  it("flattens a Bright Data-style paginated export (array of pages, each with a 'reviews' array)", () => {
+    const result = normalizeReviews([
+      {
+        reviews: [
+          { reviewer_name: "Dorothy", review_date: "Aug 19, 2024", rating: 5, review_text: "Great service" },
+          { reviewer_name: "Dorothy", review_date: "Aug 26, 2019", rating: 4, review_title: "Easy to use" },
+        ],
+        product_page_url: "https://uk.trustpilot.com/review/example.com",
+      },
+      { error: "not found", error_code: 404 },
+    ]);
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.reviews).toHaveLength(2);
+    expect(result.reviews[0].text).toBe("Great service");
+    expect(result.reviews[0].author).toBe("Dorothy");
+    // Falls back to the title when there's no review body text.
+    expect(result.reviews[1].text).toBe("Easy to use");
+  });
+
+  it("parses Trustpilot-style relative dates like 'An hour ago' and 'Updated 3 days ago'", () => {
+    const now = Date.now();
+    const result = normalizeReviews([
+      { text: "fast shipping", rating: 5, review_date: "An hour ago" },
+      { text: "good value", rating: 4, review_date: "Updated 3 days ago" },
+    ]);
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const firstDate = new Date(result.reviews[0].date!).getTime();
+    const secondDate = new Date(result.reviews[1].date!).getTime();
+    expect(now - firstDate).toBeLessThan(2 * 3_600_000);
+    expect(now - secondDate).toBeGreaterThan(2.5 * 86_400_000);
+    expect(now - secondDate).toBeLessThan(3.5 * 86_400_000);
+  });
 });
